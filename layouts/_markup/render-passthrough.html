@@ -1,0 +1,12 @@
+{{- /* Renders $...$ / $$...$$ with KaTeX at build time. Options mirror VS Code's
+       Markdown preview (KaTeX, HTML + MathML output, LaTeX-compat warnings ignored).
+       A formula KaTeX cannot parse fails the build instead of shipping a broken page. */ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") "throwOnError" true "strict" "ignore" -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- errorf "KaTeX failed on %s (%s): %s\nFormula: %s" $.Page.File.Path $.Position . $.Inner -}}
+  {{- else -}}
+    {{- $.Page.Store.Set "hasMath" true -}}
+    {{- if eq $.Type "block" }}<div class="katex-block">{{ .Value }}</div>{{ else }}{{ .Value }}{{ end -}}
+  {{- end -}}
+{{- end -}}

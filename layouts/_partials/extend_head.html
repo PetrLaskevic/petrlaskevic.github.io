@@ -1,0 +1,13 @@
+{{- /* KaTeX styles + fonts (copied to static/katex/ by scripts/sync-notes.mjs, same
+       version that rendered the notes), only on pages that contain math. */ -}}
+{{- if or .Params.math (.Store.Get "hasMath") }}
+<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+{{- end }}
+<style>
+  /* long formulas scroll sideways instead of overflowing the page */
+  .katex-block, .katex-display { overflow-x: auto; overflow-y: hidden; padding: .25em 0; }
+  .post-content details { margin: 1em 0; }
+  .post-content summary { cursor: pointer; }
+  .post-content summary > p:first-child { display: inline; } /* keep text next to the arrow */
+  .post-content img { margin: .5em 0; }
+</style>

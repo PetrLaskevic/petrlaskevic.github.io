@@ -1,0 +1,15 @@
+{
+  "name": "petrlaskevic-site",
+  "private": true,
+  "type": "module",
+  "description": "Renders the LA2 notes with VS Code's Markdown engine before Hugo builds the site",
+  "scripts": {
+    "sync": "node scripts/sync-notes.mjs",
+    "build": "node scripts/sync-notes.mjs && hugo --gc --minify",
+    "dev": "node scripts/sync-notes.mjs && hugo server -D"
+  },
+  "dependencies": {
+    "@vscode/markdown-it-katex": "1.1.2",
+    "markdown-it": "15.1.0"
+  }
+}

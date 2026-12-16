@@ -1,0 +1,122 @@
+baseURL = "https://petrlaskevic.github.io/"
+locale = "cs"
+title = "Petr Laškevič"
+theme = "PaperMod"
+enableRobotsTXT = true
+# "Skalární_součin.md" -> /la2/skalarni_soucin/
+removePathAccents = true
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"] # JSON powers the search page
+
+# --- Markdown + math ------------------------------------------------------
+# The passthrough extension hands everything between math delimiters to the
+# render hook untouched, so Markdown never sees `_`, `*`, `\\` or `|` inside
+# formulas (that is what breaks the notes on GitHub). The hook renders the
+# formula with KaTeX at build time, the same engine VS Code's preview uses.
+[markup.goldmark.renderer]
+  unsafe = true # the notes use raw <details>, <summary>, <br> ...
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$'], ['\[', '\]']]
+    inline = [['$', '$'], ['\(', '\)']]
+[markup.goldmark.extensions.typographer]
+  disable = true # keep "--" and quotes exactly as written, like VS Code
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+# --- Notes from the separate LA2-poznamky repository ----------------------
+# scripts/sync-notes.mjs writes the pages to content/la2/ ; the images are
+# mounted straight from the notes checkout (no copying, only used ones get
+# published). Defining any mount replaces Hugo's defaults, so they are
+# listed again here.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "LA2-poznamky"
+    target = "static/la2"
+    files = ["**.{png,jpg,jpeg,gif,svg,webp}"] # images only
+
+[menu]
+  [[menu.main]]
+    identifier = "la2"
+    name = "LA2 poznámky"
+    url = "/la2/"
+    weight = 10
+  [[menu.main]]
+    identifier = "posts"
+    name = "blog"
+    url = "/posts/"
+    weight = 20
+  [[menu.main]]
+    identifier = "projects"
+    name = "vizualizace"
+    url = "/projects/"
+    weight = 30
+  [[menu.main]]
+    identifier = "search"
+    name = "hledat"
+    url = "/search/"
+    weight = 40
+
+[params]
+  env = "production"
+  defaultTheme = "auto"
+  ShowReadingTime = false
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  disableSpecial1stPost = true
+
+  [params.homeInfoParams]
+    Title = "Petr Laškevič"
+
+  [params.profileMode]
+    enabled = true
+    title = "Petr Laškevič"
+    subtitle = "Poznámky, vizualizace algoritmů a občas něco dalšího"
+    imageUrl = "https://github.com/PetrLaskevic.png"
+    imageTitle = "Petr Laškevič"
+    imageWidth = 160
+    imageHeight = 160
+    [[params.profileMode.buttons]]
+      name = "LA2 poznámky"
+      url = "/la2/"
+    [[params.profileMode.buttons]]
+      name = "Vizualizace"
+      url = "/projects/"
+    [[params.profileMode.buttons]]
+      name = "Blog"
+      url = "/posts/"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/PetrLaskevic"
+
+  [params.fuseOpts]
+    keys = ["title", "permalink", "summary", "content"]
+
+# content/la2/*.html (pre-rendered notes, see scripts/sync-notes.mjs) are HTML
+# content files, which Hugo blocks unless allowed. Org stays blocked as default.
+[security]
+  allowContent = ['! ^text/org$']

@@ -1,0 +1,15 @@
+{{- /* Links like [Determinanty](Determinanty.md) written for GitHub/VS Code point to
+       the generated page instead. A link to a missing .md file fails the build. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if and (not $u.IsAbs) (strings.HasSuffix $u.Path ".md") .Page.File -}}
+  {{- $target := path.Join "/" .Page.File.Dir $u.Path -}}
+  {{- with site.GetPage $target -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+  {{- else -}}
+    {{- errorf "%s links to %q, which does not exist" $.Page.File.Path $.Destination -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $u.IsAbs }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}
