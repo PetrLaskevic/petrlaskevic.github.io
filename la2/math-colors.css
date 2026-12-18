@@ -3,7 +3,8 @@
  * The notes use plain KaTeX colors (\color{blue}, \textcolor{gold}, ...), which KaTeX
  * writes as inline styles like style="color:blue;". Pure CSS colors are hard to read
  * on one of the backgrounds (blue on dark, gold on white), so this file swaps each of
- * them for a shade of the same hue that has at least 4.5:1 contrast on that theme.
+ * them for a shade of the same hue that has at least 4.5:1 contrast on that theme
+ * (except gold on the light theme, which stays close to the screenshots instead).
  * The notes themselves stay unchanged.
  *
  * Used by:
@@ -17,7 +18,7 @@
   --math-green: #15803d;
   --math-red: #dc2626;
   --math-lightgreen: #4d7c0f;
-  --math-gold: #a16207;
+  --math-gold: #e69500; /* only 2.4:1, kept close to the orange-yellow of the screenshots */
   --math-orange: #c2410c;
 }
 
