@@ -1,0 +1,4 @@
+{
+  // Readable math colors in the Markdown preview, in light and dark themes
+  "markdown.styles": ["math-colors.css"]
+}

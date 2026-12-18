@@ -1,0 +1,55 @@
+/* Readable math colors in light and dark themes.
+ *
+ * The notes use plain KaTeX colors (\color{blue}, \textcolor{gold}, ...), which KaTeX
+ * writes as inline styles like style="color:blue;". Pure CSS colors are hard to read
+ * on one of the backgrounds (blue on dark, gold on white), so this file swaps each of
+ * them for a shade of the same hue that has at least 4.5:1 contrast on that theme.
+ * The notes themselves stay unchanged.
+ *
+ * Used by:
+ *   - VS Code's Markdown preview: "markdown.styles" in .vscode/settings.json
+ *   - the website (Hugo + PaperMod), linked from layouts/_partials/extend_head.html
+ */
+
+:root {
+  /* light theme (on white) */
+  --math-blue: #1d4ed8;
+  --math-green: #15803d;
+  --math-red: #dc2626;
+  --math-lightgreen: #4d7c0f;
+  --math-gold: #a16207;
+  --math-orange: #c2410c;
+}
+
+body.vscode-dark,                                           /* VS Code dark theme */
+body.vscode-high-contrast:not(.vscode-high-contrast-light), /* VS Code high contrast */
+:root[data-theme="dark"]                                    /* PaperMod dark theme */
+{
+  /* dark theme (on #1d1e20) */
+  --math-blue: #60a5fa;
+  --math-green: #4ade80;
+  --math-red: #f87171;
+  --math-lightgreen: #bef264;
+  --math-gold: #facc15;
+  --math-orange: #fb923c;
+}
+
+/* KaTeX writes styles without spaces, each ending in ";". The color is either first
+   ("color:red;") or follows a spacing rule ("margin-right:0.07em;color:red;"), so both
+   forms are matched. The ";" around the name keeps "green" from matching "lightgreen",
+   and ";color:" never matches "border-color:" / "background-color:".
+   !important is needed to beat the inline style. */
+.katex [style^="color:blue;"],       .katex [style*=";color:blue;"]       { color: var(--math-blue) !important; }
+.katex [style^="color:green;"],      .katex [style*=";color:green;"]      { color: var(--math-green) !important; }
+.katex [style^="color:red;"],        .katex [style*=";color:red;"]        { color: var(--math-red) !important; }
+.katex [style^="color:lightgreen;"], .katex [style*=";color:lightgreen;"] { color: var(--math-lightgreen) !important; }
+.katex [style^="color:gold;"],       .katex [style*=";color:gold;"]       { color: var(--math-gold) !important; }
+.katex [style^="color:orange;"],     .katex [style*=";color:orange;"]     { color: var(--math-orange) !important; }
+
+/* \fcolorbox{gold}{white}{...} (Souhrn): borders get the same shades, and the white
+   fill becomes transparent. On the light theme that looks the same; on the dark theme
+   a white box would hide the light text inside it. */
+.katex [style*=";border-color:red;"]    { border-color: var(--math-red) !important; }
+.katex [style*=";border-color:gold;"]   { border-color: var(--math-gold) !important; }
+.katex [style*=";border-color:orange;"] { border-color: var(--math-orange) !important; }
+.katex [style*=";background-color:white;"] { background-color: transparent !important; }
