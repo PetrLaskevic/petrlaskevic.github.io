@@ -52,7 +52,7 @@ removePathAccents = true
   [[module.mounts]]
     source = "LA2-poznamky"
     target = "static/la2"
-    files = ["**.{png,jpg,jpeg,gif,svg,webp}"] # images only
+    files = ["**.{png,jpg,jpeg,gif,svg,webp}", "math-colors.css"] # images + math color overrides
 
 [menu]
   [[menu.main]]

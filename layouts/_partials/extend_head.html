@@ -2,6 +2,9 @@
        version that rendered the notes), only on pages that contain math. */ -}}
 {{- if or .Params.math (.Store.Get "hasMath") }}
 <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+{{- /* readable \color{blue} etc. in light and dark theme; the same file the notes
+       repo uses for VS Code's preview (published by the static mount in hugo.toml) */}}
+<link rel="stylesheet" href="{{ "la2/math-colors.css" | relURL }}">
 {{- end }}
 <style>
   /* long formulas scroll sideways instead of overflowing the page */
