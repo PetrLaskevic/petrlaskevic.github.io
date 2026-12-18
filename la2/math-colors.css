@@ -35,22 +35,25 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light), /* VS Code high cont
   --math-orange: #fb923c;
 }
 
-/* KaTeX writes styles without spaces, each ending in ";". The color is either first
-   ("color:red;") or follows a spacing rule ("margin-right:0.07em;color:red;"), so both
-   forms are matched. The ";" around the name keeps "green" from matching "lightgreen",
-   and ";color:" never matches "border-color:" / "background-color:".
-   !important is needed to beat the inline style. */
-.katex [style^="color:blue;"],       .katex [style*=";color:blue;"]       { color: var(--math-blue) !important; }
-.katex [style^="color:green;"],      .katex [style*=";color:green;"]      { color: var(--math-green) !important; }
-.katex [style^="color:red;"],        .katex [style*=";color:red;"]        { color: var(--math-red) !important; }
-.katex [style^="color:lightgreen;"], .katex [style*=";color:lightgreen;"] { color: var(--math-lightgreen) !important; }
-.katex [style^="color:gold;"],       .katex [style*=";color:gold;"]       { color: var(--math-gold) !important; }
-.katex [style^="color:orange;"],     .katex [style*=";color:orange;"]     { color: var(--math-orange) !important; }
+/* How KaTeX writes a color: an inline style without spaces, e.g. style="color:red;" or
+   style="margin-right:0.07em;color:red;". Hugo's --minify (the live site) then drops the
+   last ";" and swaps a name for a shorter hex where there is one (lightgreen -> #90ee90,
+   white -> #fff), e.g. style=color:red or style=margin-right:.07em;color:red.
+   So each color is matched in all four places it can stand (whole style, first, middle,
+   last) and under both spellings. Matching the whole "prop:value" between ";" or the
+   ends keeps "green" from matching "lightgreen", and "color:" from matching
+   "border-color:" / "background-color:". !important is needed to beat the inline style. */
+.katex :is([style="color:blue" i], [style^="color:blue;" i], [style*=";color:blue;" i], [style$=";color:blue" i]) { color: var(--math-blue) !important; }
+.katex :is([style="color:green" i], [style^="color:green;" i], [style*=";color:green;" i], [style$=";color:green" i]) { color: var(--math-green) !important; }
+.katex :is([style="color:red" i], [style^="color:red;" i], [style*=";color:red;" i], [style$=";color:red" i]) { color: var(--math-red) !important; }
+.katex :is([style="color:lightgreen" i], [style^="color:lightgreen;" i], [style*=";color:lightgreen;" i], [style$=";color:lightgreen" i], [style="color:#90ee90" i], [style^="color:#90ee90;" i], [style*=";color:#90ee90;" i], [style$=";color:#90ee90" i]) { color: var(--math-lightgreen) !important; }
+.katex :is([style="color:gold" i], [style^="color:gold;" i], [style*=";color:gold;" i], [style$=";color:gold" i]) { color: var(--math-gold) !important; }
+.katex :is([style="color:orange" i], [style^="color:orange;" i], [style*=";color:orange;" i], [style$=";color:orange" i]) { color: var(--math-orange) !important; }
 
 /* \fcolorbox{gold}{white}{...} (Souhrn): borders get the same shades, and the white
    fill becomes transparent. On the light theme that looks the same; on the dark theme
    a white box would hide the light text inside it. */
-.katex [style*=";border-color:red;"]    { border-color: var(--math-red) !important; }
-.katex [style*=";border-color:gold;"]   { border-color: var(--math-gold) !important; }
-.katex [style*=";border-color:orange;"] { border-color: var(--math-orange) !important; }
-.katex [style*=";background-color:white;"] { background-color: transparent !important; }
+.katex :is([style="border-color:red" i], [style^="border-color:red;" i], [style*=";border-color:red;" i], [style$=";border-color:red" i]) { border-color: var(--math-red) !important; }
+.katex :is([style="border-color:gold" i], [style^="border-color:gold;" i], [style*=";border-color:gold;" i], [style$=";border-color:gold" i]) { border-color: var(--math-gold) !important; }
+.katex :is([style="border-color:orange" i], [style^="border-color:orange;" i], [style*=";border-color:orange;" i], [style$=";border-color:orange" i]) { border-color: var(--math-orange) !important; }
+.katex :is([style="background-color:white" i], [style^="background-color:white;" i], [style*=";background-color:white;" i], [style$=";background-color:white" i], [style="background-color:#fff" i], [style^="background-color:#fff;" i], [style*=";background-color:#fff;" i], [style$=";background-color:#fff" i], [style="background-color:#ffffff" i], [style^="background-color:#ffffff;" i], [style*=";background-color:#ffffff;" i], [style$=";background-color:#ffffff" i]) { background-color: transparent !important; }
