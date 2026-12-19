@@ -42,11 +42,9 @@ $[f]_{B,B} = \begin{pmatrix}
 - **forward ref:** O této matici toho bude víc v videu "Podobné matice, diagonalizace" (nadpis "Proč matice $[f]_{B,B}$, je-li její báze $B$ tvořena pouze vlastními vektory, je diagonální a má na diagonále vlastní čísla")
 	- pokud ty vektory báze budou vlastní vektory, tak matice v příslušných sloupcích bude na diagonále obsahovat vlastní čísla
 
-(recap z LA1): **Vektor souřadnic ($[\ ]_B$)**
+(recap z LA1): **Vektor souřadnic ($[\quad ]_B$)**
 
-Definice: Nechť
-
-$B = (\mathbf{b}_1, \dots, \mathbf{b}_n)$ je uspořádaná báze vektorového prostoru $V$ nad $T$. 
+Definice: Nechť $B = (\mathbf{b}_1, \dots, \mathbf{b}_n)$ je uspořádaná báze vektorového prostoru $V$ nad $T$. 
 Vektor souřadnic $\mathbf{v} \in V$ vzhledem k bázi $B$ je
 
 $$[\mathbf{v}]_B = (a_1, \dots, a_n)^T \in T^n, \text{ kde } \mathbf{v} = \sum_{i=1}^{n} a_i \mathbf{b}_i.$$
@@ -60,6 +58,7 @@ $$[\mathbf{v}]_B = (a_1, \dots, a_n)^T \in T^n, \text{ kde } \mathbf{v} = \sum_{
 (Btw, **výpočet vektoru souřadnic je lineární zobrazení**:
 
 ![alt text](image-187.png)
+
 [zdroj "Lineární zobrazení, afinní prostory"](https://kam.mff.cuni.cz/~fiala/LA1/612-zobrazeni.pdf), slide 5/14
 )
 
@@ -149,11 +148,11 @@ Takže násobíme $[id]_{E, B} \cdot \mathbf{w}$, čímž počítáme $[\mathbf{
 
 **Takže máme 2 způsoby, jak spočítat vektor souřadnic**:
 
-A) 1. způsob = podle definice:
+<u>A) 1. způsob = podle definice:</u>
 1. Vektor $\mathbf{w}$ si můžeme vyjádřit jako lineární kombinaci $\sum_{i=1}^n a_i \mathbf{b_i}$, kde koeficienty $a_1, \dots, a_n$ neznáme, a spočteme je (soustavou)
 2. Výsledek je $[\mathbf w]_B = (a_1, \dots, a_n)^T$
 
-B) 2. způsob = přes matici přechodu
+<u>B) 2. způsob = přes matici přechodu</u>
 
 $[\mathbf w]_B = [id]_{E,B} \cdot [\mathbf w]_E$
 
@@ -163,11 +162,14 @@ $[\mathbf w]_B = [id]_{E,B} \cdot [\mathbf w]_E$
 
 Z <https://kam.mff.cuni.cz/~fiala/LA1/622-matice.pdf>:
 
-(
+
 ![alt text](image-121.png)
 - VTIPNÝ JE, ŽE DŮKAZ **Proč 2. způsob počítá to samé co první** JE HNED POD TÍM: ![alt text](image-186.png)
 
-TO JEST POD TÍM DO NADPISU **Zpátky k LA2:** JE TO SPÍŠ JEN RAMBLING
+<details>
+<summary>
+SPÍŠ JEN RAMBLING k 1. a 2. způsobu (snaha o zdůvodnění z LA1)
+</summary>
 
 nebo
 ![alt text](image-119.png)
@@ -175,6 +177,7 @@ nebo
 )
 
 ![alt text](image-120.png)
+
 Náš případ $[\mathbf w ]_B = [id]_{E, B} \cdot [\mathbf w]_B$ z toho pozorování vychází. A to pozorování vychází z toho pozorování o použití matice lineárního zobrazení příp. z toho o složení lineárních zobrazení, zde toho $id(\mathbf u)$. (afaik by šlo i to druhé, protože se v [předchozí prezentaci](https://kam.mff.cuni.cz/~fiala/LA1/612-zobrazeni) (slide 5/14 "Transformace na vektor souřadnic") dozvědeli, že $[\mathbf w ]_B$ je lineární zobrazení, a tato notace je tak "syntax sugar" pro něco, co bychom mohli označit $[f]_{E, B}$).
 
 
@@ -217,12 +220,17 @@ Takže máme
 $$[id]_{E,B} \cdot \mathbf w = [ \mathbf w ]_B$$
 
 s použitím vlastností maticového součinu, definice matice lineárního zobrazení, tvrzení, že zobrazení  $[ \mathbf v ]_B$ je lineární
+
+</details>
+
+
 ____________________________________________
 **Zpátky k LA2:**
 
 ![alt text](image-116.png)
 $f(\mathbf{v}) = \mathbf{Av}$ že jo
 
+### Spektrum matice
 ![alt text](image-117.png)
 
 ### Ukázky

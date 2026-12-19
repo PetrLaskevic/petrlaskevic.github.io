@@ -162,12 +162,13 @@ $p \to p^{-1}$ a přeznačení $q = p^{-1}$ pro přehlednost ve zbytku důkazu.
 <br>
 
 ![alt text](image-12.png)
-použito (co odrážka to rovnítko):
-- definice determinantu
-- definice transpozice matice
-- substituce $p^{-1}(j)$ za $i$ a substituce $j$ za $p(i)$, a aby to sedělo, aby se mělo kde vzít $p^{-1}$, tak v sumě změna z $p$ na $p^{-1}$ (viz další odstavec), využití, že $p$ a $p^{-1}$ má stejné znaménko
-- substituce $q$ za $p^{-1}$ - I assume aby nás nemátl ten exponent, prostě další písmenko
-- s tím $q$ to zcela jasně odpovídá definici $\det A$ 
+
+- použito (co odrážka to rovnítko):
+	- definice determinantu
+	- definice transpozice matice
+	- substituce $p^{-1}(j)$ za $i$ a substituce $j$ za $p(i)$, a aby to sedělo, aby se mělo kde vzít $p^{-1}$, tak v sumě změna z $p$ na $p^{-1}$ (viz další odstavec), využití, že $p$ a $p^{-1}$ má stejné znaménko
+	- substituce $q$ za $p^{-1}$ - I assume aby nás nemátl ten exponent, prostě další písmenko
+	- s tím $q$ to zcela jasně odpovídá definici $\det A$ 
 
 Ano, tím $p^{-1} \in S_n$ probereme ve finále stejné permutace jako tím $p \in S_n$, protože v grupě každý prvek má inverzní prvek = každá permutace je k nějaké permutaci inverzní.
 
@@ -245,12 +246,12 @@ oba ty součiny se pro permutace $p$ a $q$ shodují
 
 $$\prod_ {i=1}^n a_{i, p(i)} = \prod_ {i=1}^n a_{i, q(i)}$$
 
-permutace $p$ a $q$ mají ovšem opačná znaménka, a proto lze členy, které jsou v definici determinantu, spárovat navzájem do dovjic ak, že se odečtou. = protože $p \leftrightarrow q$ je bijekce mezi permutacemi s opačným znaménky, lze sčítance v $\det A$ spárovat tak, že se navzájem odečtou.
+permutace $p$ a $q$ mají ovšem opačná znaménka, a proto lze členy, které jsou v definici determinantu, spárovat navzájem do dvojic ak, že se odečtou. = protože $p \leftrightarrow q$ je bijekce mezi permutacemi s opačným znaménky, lze sčítance v $\det A$ spárovat tak, že se navzájem odečtou.
 
-#### Outro:
-Seznámili jsme se s determinanty, a s jejich základními vlastnostmi. Zatím ještě neumíme determinanty snadno spočítat, protože mají tolik sčítanců, kolik je permutací, a počet permutací roste exponenciálně s řádem matice.
 
-Příště si ukážeme, že i navzdory tomu lze determinanty snadno spočítat.
+> Seznámili jsme se s determinanty, a s jejich základními vlastnostmi. Zatím ještě neumíme determinanty snadno spočítat, protože mají tolik sčítanců, kolik je permutací, a počet permutací roste exponenciálně s řádem matice.
+
+> Příště si ukážeme, že i navzdory tomu lze determinanty snadno spočítat.
 Ovšem bude to jinak, než podle definice.
 
 ## Linearita, Laplaceův rozvoj (15:09, 48M)
