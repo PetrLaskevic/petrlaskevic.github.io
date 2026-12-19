@@ -1,0 +1,59 @@
+/* Readable math colors in light and dark themes.
+ *
+ * The notes use plain KaTeX colors (\color{blue}, \textcolor{gold}, ...), which KaTeX
+ * writes as inline styles like style="color:blue;". Pure CSS colors are hard to read
+ * on one of the backgrounds (blue on dark, gold on white), so this file swaps each of
+ * them for a shade of the same hue that has at least 4.5:1 contrast on that theme
+ * (except gold on the light theme, which stays close to the screenshots instead).
+ * The notes themselves stay unchanged.
+ *
+ * Used by:
+ *   - VS Code's Markdown preview: "markdown.styles" in .vscode/settings.json
+ *   - the website (Hugo + PaperMod), linked from layouts/_partials/extend_head.html
+ */
+
+:root {
+  /* light theme (on white) */
+  --math-blue: #1d4ed8;
+  --math-green: #15803d;
+  --math-red: #dc2626;
+  --math-lightgreen: #4d7c0f;
+  --math-gold: #e69500; /* only 2.4:1, kept close to the orange-yellow of the screenshots */
+  --math-orange: #c2410c;
+}
+
+body.vscode-dark,                                           /* VS Code dark theme */
+body.vscode-high-contrast:not(.vscode-high-contrast-light), /* VS Code high contrast */
+:root[data-theme="dark"]                                    /* PaperMod dark theme */
+{
+  /* dark theme (on #1d1e20) */
+  --math-blue: #60a5fa;
+  --math-green: #4ade80;
+  --math-red: #f87171;
+  --math-lightgreen: #bef264;
+  --math-gold: #facc15;
+  --math-orange: #fb923c;
+}
+
+/* How KaTeX writes a color: an inline style without spaces, e.g. style="color:red;" or
+   style="margin-right:0.07em;color:red;". Hugo's --minify (the live site) then drops the
+   last ";" and swaps a name for a shorter hex where there is one (lightgreen -> #90ee90,
+   white -> #fff), e.g. style=color:red or style=margin-right:.07em;color:red.
+   So each color is matched in all four places it can stand (whole style, first, middle,
+   last) and under both spellings. Matching the whole "prop:value" between ";" or the
+   ends keeps "green" from matching "lightgreen", and "color:" from matching
+   "border-color:" / "background-color:". !important is needed to beat the inline style. */
+.katex :is([style="color:blue" i], [style^="color:blue;" i], [style*=";color:blue;" i], [style$=";color:blue" i]) { color: var(--math-blue) !important; }
+.katex :is([style="color:green" i], [style^="color:green;" i], [style*=";color:green;" i], [style$=";color:green" i]) { color: var(--math-green) !important; }
+.katex :is([style="color:red" i], [style^="color:red;" i], [style*=";color:red;" i], [style$=";color:red" i]) { color: var(--math-red) !important; }
+.katex :is([style="color:lightgreen" i], [style^="color:lightgreen;" i], [style*=";color:lightgreen;" i], [style$=";color:lightgreen" i], [style="color:#90ee90" i], [style^="color:#90ee90;" i], [style*=";color:#90ee90;" i], [style$=";color:#90ee90" i]) { color: var(--math-lightgreen) !important; }
+.katex :is([style="color:gold" i], [style^="color:gold;" i], [style*=";color:gold;" i], [style$=";color:gold" i]) { color: var(--math-gold) !important; }
+.katex :is([style="color:orange" i], [style^="color:orange;" i], [style*=";color:orange;" i], [style$=";color:orange" i]) { color: var(--math-orange) !important; }
+
+/* \fcolorbox{gold}{white}{...} (Souhrn): borders get the same shades, and the white
+   fill becomes transparent. On the light theme that looks the same; on the dark theme
+   a white box would hide the light text inside it. */
+.katex :is([style="border-color:red" i], [style^="border-color:red;" i], [style*=";border-color:red;" i], [style$=";border-color:red" i]) { border-color: var(--math-red) !important; }
+.katex :is([style="border-color:gold" i], [style^="border-color:gold;" i], [style*=";border-color:gold;" i], [style$=";border-color:gold" i]) { border-color: var(--math-gold) !important; }
+.katex :is([style="border-color:orange" i], [style^="border-color:orange;" i], [style*=";border-color:orange;" i], [style$=";border-color:orange" i]) { border-color: var(--math-orange) !important; }
+.katex :is([style="background-color:white" i], [style^="background-color:white;" i], [style*=";background-color:white;" i], [style$=";background-color:white" i], [style="background-color:#fff" i], [style^="background-color:#fff;" i], [style*=";background-color:#fff;" i], [style$=";background-color:#fff" i], [style="background-color:#ffffff" i], [style^="background-color:#ffffff;" i], [style*=";background-color:#ffffff;" i], [style$=";background-color:#ffffff" i]) { background-color: transparent !important; }
