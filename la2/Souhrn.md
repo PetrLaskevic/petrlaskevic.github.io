@@ -27,6 +27,7 @@ t\begin{vmatrix}
 -a_4^T-\\
 \end{vmatrix}
 $$
+
 $$
 \begin{vmatrix}
 -a_1^T-\\
@@ -61,6 +62,7 @@ $$
 4. Cramerovo pravidlo pro řešení soustav přes determinanty.(8/10\)
 
 	$A_{i\to b}$ značí že i-tý sloupec nahradíme vektorem $b$
+
     $$Ax=b \implies x_i = \frac{\det(A_{i \to b})}{\det(A)}$$
 
 5. věta o adjungované matici. (8/10\)
@@ -279,6 +281,7 @@ $$
 40. větu o pozitivně definitních maticích a determinantech. (8/10\)
 
     hermitovská matice $A$ řádu $n$ je pozitivně definitní, právě když matice $A_1,\dots,A_n$ mají kladné determinanty, kde $A_i$ se sestává z prvních $i$ řádků a sloupců $A$.
+
 $$
 \begin{matrix}
 \textcolor{red}{A_1}\\

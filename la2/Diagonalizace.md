@@ -299,7 +299,9 @@ Důkaz:
 	Souřadnice obrazu v bázi 
 	$C$: Jak zapíšeme $\lambda_1 \mathbf v_1$ pomocí vektorů 
 	$\mathbf v_1, \mathbf v_2, \dots, \mathbf v_n$?
+
 	$$\lambda_1 \mathbf v_1 = \lambda_1 \cdot \mathbf v_1 + 0 \cdot \mathbf v_2 + \dots + 0 \cdot \mathbf v_n$$
+
 	První sloupec 
 	$D$: Jsou to právě ty koeficienty: 
 	$\begin{pmatrix} \lambda_1 \\ 0 \\ \vdots \\ 0 \end{pmatrix}$.
@@ -527,6 +529,7 @@ viz. def unitární matice: $A^{-1} = A^H$
 - to platí z definice unitární matice:  $A^{-1} = A^H$
 
 - Analogicky s obyč. transpozicí, kterou si můžeme představit tak, že transponujeme jednotlivé řádky (=co bylo napsané do sloupce napíšeme do řádku):
+
 $$A^H = \begin{pmatrix}
 \text{---} & \mathbf v_1^H & \text{---} \\
 & \vdots  &\\
@@ -553,6 +556,7 @@ R^{-1}AR &= R^{-1}RD \\
 R^{-1}AR &= D
 \end{align*}
 $$
+
 )
 ### Diagonalizace Hermitovských matic (Věta o diagonalizaci speciálních komplexních matic)
 ![alt text](image-213.png)

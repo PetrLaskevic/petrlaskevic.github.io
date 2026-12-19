@@ -126,6 +126,7 @@ Zkouška výpočtené A
 $$\begin{pmatrix} v_1 & v_2 \end{pmatrix} \begin{pmatrix} 1 & 3 \\ 3 & 3 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix}$$
 
 $$\begin{pmatrix} v_1 & v_2 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 3 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} v_1 & v_1 + 3v_2 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = v_1^2 + (v_1 + 3v_2)v_2 = v_1^2 + v_1v_2 + 3v_2^2$$
+
 - fungovalo by to i s $\begin{pmatrix} 1 & 0 \\ 1 & 3 \end{pmatrix}$, tj. nemusíme si pamatovat, které souřadnice (z dolních indexů) je která, nebo tak něco.
 
 </details>
@@ -476,6 +477,7 @@ $$A = \begin{pmatrix}
 a_{i1} & a_{ii} & \mathbf{d}^T \\ \hline 
 \mathbf{c} & \mathbf{d} & C 
 \end{pmatrix}$$
+
 Matice $E$, která odpovídá přičtení $i$-tého sloupce k 1. sloupci, a její transpozice $E^T$ mají blokový tvar:
 
 $$E = \begin{pmatrix} 
@@ -618,13 +620,11 @@ $$R = [id]_{B,E} = \begin{pmatrix}
 [\text{id}(\mathbf{b}_1)]_E & \dots & [\text{id}(\mathbf{b}_n)]_E \\
 \vert & &\vert
 \end{pmatrix}
-
 = \begin{pmatrix}
 \vert &  & \vert \\
 \mathbf{b}_1 & \dots & \mathbf{b}_n \\
 \vert & &\vert
 \end{pmatrix}
-
 $$
 
 - vpravo máme za začátku matici identity, a pak, jak postupně upravujeme řádkovými úpravami matici nalevo, tak se do té matice napravo ty úpravy také propisují, a je tak na konci "seznamem" všech těch úprav, právě tou maticí řádkových úprav $R^T$

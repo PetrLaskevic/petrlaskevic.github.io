@@ -49,10 +49,15 @@ Vždycky číslo $i$ v $a_i$ a $b_i$ odpovídá mocnině u $x$, a jak můžeme s
 
 		**<u>Důkaz $f_a$ je prostá</u>**
 		1. Definice prosté funkce:
+
 		$$\forall b, c \in M: (b \neq c \implies f_a(b) \neq f_a(c))$$
+
 		2. Důkaz sporem = tu definici, která je naším výrokem, negujeme. V téhle podobě je to pak definice "$f_a$ není prosté".
+
 		$$\exists b, c \in M: (b \neq c \land f_a(b) = f_a(c))$$
+
 		3. Takže máme:
+
 		$$f_a \text{ není prosté} \iff \exists b, c \in M: (b \neq c \land f_a(b) = f_a(c))$$
 		
 		Opřeme se o to $f_a \text{ není prosté}$, z čehož vyplývá, že
@@ -70,7 +75,9 @@ Vždycky číslo $i$ v $a_i$ a $b_i$ odpovídá mocnině u $x$, a jak můžeme s
 [Pokračování důkazu z LA1](https://kam.mff.cuni.cz/~fiala/LA1/441-telesa.pdf)
 ![alt text](image-81.png)
 - před tím jsme dokázali, že $f_a$ je bijekce, teď díky tomu 
+
 $$\prod_{x=1}^{p-1}x = \prod_{x=1}^{p-1} f_a(x)$$
+
 protože $f_a(x)$ těmi členy součinu jenom zamíchá, ale každý z nich tam právě jednou bude, a součin je komutativní.
 
 - zbytek důkazu pak budou algebraické úpravy
@@ -113,7 +120,9 @@ Tj.	 do toho původního polynomu za $x^5$ dosadíme $x$.
 další ukázka nad $\mathbb{Z}_5$:
 
 $$p(x) = x^6 + x^5 + x ^3 + 4x^2 + 1$$
+
 $$x^6 = x \cdot x^5 = x \cdot x = x^2$$
+
 $$r(x) = x^2 + x + x^3 + 4x^2 + 1 = x^3 +5x^2 + x + 1 = x^3 + x + 1$$
 
 > U polynomů nás bude zajímat, které prvky tělesa mají tu vlastnost, že dosazením do plynomu získáme nulový prvek tělesa. Tyto prvky nazveme kořeny.
@@ -228,6 +237,7 @@ Obměnou: Kdyby nějaké 2 koeficienty byly stejné, měla by matice 2 stejné �
 	- v každém případě je myšleno, že od $i$-tého sloupce odečítáme $x_0$ násobek $(i-1)$-tého sloupce (1. sloupec je ten nejvíc vlevo)
 
 **První rovnost, rozepsaná:**
+
 $$
 \begin{vmatrix}
 1		& x_0	& x_0^2 & \dots & x_0^n \\
@@ -236,7 +246,7 @@ $$
 \vdots 	& \vdots& \vdots& \ddots& \vdots \\
 1		& x_n	& x_n^2 & \dots & x_n^n
 \end{vmatrix}
-=
+    =
 \begin{vmatrix}
 1 		& x_0 - x_0 	& x_0^2 - x_0 \cdot x_0	& \dots & x_0^n - x_0 \cdot x_0^{n-1} \\
 1 		& x_1 - x_0		& x_1^2 - x_0 \cdot x_1	& \dots & x_1^n - x_0 \cdot x_1^{n-1} \\
@@ -245,6 +255,7 @@ $$
 1		& x_n - x_0		& x_n^2 - x_0 \cdot x_n	& \dots & x_n^n - x_0 \cdot x_n^{n-1}
 \end{vmatrix}
 $$
+
 Vidíme, že z každého členu můžeme vytknout, a dostat tak výraz na pravé straně 1. rovnosti.
 
 **Druhá rovnost, rozepsaná:**
@@ -252,7 +263,6 @@ Vidíme, že z každého členu můžeme vytknout, a dostat tak výraz na pravé
 Provedeme Laplaceův rozvoj podle 1. řádku
 
 $$= 1 (-1)^{1+1} A^{1,1} = 
-
 \begin{vmatrix} x_1 - x_0 & x_1(x_1 - x_0) & \dots & x_1^{n-1}(x_1 - x_0) \\ x_2 - x_0 & x_2(x_2 - x_0) & \dots & x_2^{n-1}(x_2 - x_0) \\ \vdots & \vdots & \ddots & \vdots \\ x_n - x_0 & x_n(x_n - x_0) & \dots & x_n^{n-1}(x_n - x_0) \end{vmatrix}
 $$
 
@@ -285,19 +295,17 @@ $$\det(V_2(x_2, x_3)) =
 1 & x_2 \\
 1 & x_3 \\
 \end{vmatrix}
-
-=
-
+    =
 \begin{vmatrix}
 1 & x_2 - x_2 \cdot 1 \\
 1 & x_3 - x_2 \cdot 1 \\
 \end{vmatrix}
-=
+    =
 \begin{vmatrix}
 1 & 0			\\
 1 & x_3 - x_2	\\
 \end{vmatrix}
-= 
+    = 
 1 (-1)^{1+1} 
 \begin{vmatrix}
 x_3 - x_2

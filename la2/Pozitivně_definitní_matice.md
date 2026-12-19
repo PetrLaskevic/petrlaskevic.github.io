@@ -26,6 +26,7 @@ $$\sum_{j=1}^n \sum_{i=1}^n \overline{d_j} \cdot a_{ij} \cdot c_i$$
 Aby ale výraz s dvojitou sumou odpovídal maticovému součinu, je potřeba jiné pořadí indexů $i,j$ v prostředním členu:
 
 $$\sum_{j=1}^n \sum_{i=1}^n \overline{d_j} \cdot a_{ij} \cdot c_i = \sum_{j=1}^n \sum_{i=1}^n \overline{d_j} \cdot M_{ji} \cdot c_i$$
+
 - aby podle definice maticového součinu mohl proběhnout ten součin, tak tam musí být $M_{ji}$ (že jo v maticovém součinu řádek krát sloupec)
 
 - $M_{ji} = a_{ij}$ znamená, že $M = A^T$
@@ -92,16 +93,15 @@ Tedy:
 $$B \mathbf c = \begin{pmatrix} (B \mathbf c)_1 \\ \vdots \\ (B \mathbf c)_n \end{pmatrix} = \begin{pmatrix} \displaystyle\sum_{j=1}^n b_{1,j} \cdot c_j \\ \vdots \\ \displaystyle\sum_{j=1}^n b_{n,j} \cdot c_j \end{pmatrix}$$
 
 Součin
+
 $$\text{(řádek délky $n$)} \times (\text{matice } n \times n) \times (\text{sloupec délky $n$})$$
 
 $$(\bar{d}_1 \ \dots \ \bar{d}_n) \cdot 
-
 \begin{pmatrix}
 \displaystyle\sum_{j=1}^n b_{1,j} \cdot c_j \\
 \vdots \\
 \displaystyle\sum_{j=1}^n b_{n,j} \cdot c_j
 \end{pmatrix}
-
 = \bar{d}_1 \sum_{j=1}^n b_{1,j} \cdot c_j + \dots + \bar{d}_n \sum_{j=1}^n b_{n,j} \cdot c_j$$
 
 $$\bar{d}_1 \sum_{j=1}^n b_{1,j} \cdot c_j  + \dots + \bar{d}_n \sum_{j=1}^n b_{n,j} \cdot c_j = \sum_{i=1}^n \left( \bar{d}_i \sum_{j=1}^n b_{i,j} \cdot c_j \right)$$
@@ -276,40 +276,27 @@ $\mathbf w^{\mathrm{H}} \begin{pmatrix} A & 0_{n,m} \\ 0_{m,n} & B \end{pmatrix}
 Vyhodnotme si první část:
 
 $$\begin{pmatrix} \bar{v}_1 &\dots & \bar{v}_n & \bar{u}_1 & \dots & \bar{u}_m \end{pmatrix} \begin{pmatrix} A & 0_{n,m} \\ 0_{m,n} & B \end{pmatrix} \\ =
-
 \begin{pmatrix}
-
 \begin{pmatrix} \bar{v}_1 &\dots & \bar{v}_n \end{pmatrix} A  + \begin{pmatrix} \bar{u}_1 & \dots & \bar{u}_m \end{pmatrix} 0_{m,n} 
-
-
 & 
-
 \begin{pmatrix} \bar{v}_1 &\dots & \bar{v}_n \end{pmatrix} 0_{n,m}  + \begin{pmatrix} \bar{u}_1 & \dots & \bar{u}_m \end{pmatrix} B 
-
 \end{pmatrix}$$
 
 A vyhodnoťme zbytek:
+
 $$
 \begin{pmatrix}
 \ 
 \boxed{\begin{pmatrix} \bar{v}_1 &\dots & \bar{v}_n \end{pmatrix} A  + \begin{pmatrix} \bar{u}_1 & \dots & \bar{u}_m \end{pmatrix} 0_{m,n}}
-
-
 & 
-
 \boxed{\begin{pmatrix} \bar{v}_1 &\dots & \bar{v}_n \end{pmatrix} 0_{n,m}  + \begin{pmatrix} \bar{u}_1 & \dots & \bar{u}_m \end{pmatrix} B} 
-
 \end{pmatrix} 
-
 \begin{pmatrix} 
 \ 
 \boxed{\begin{matrix} v_1 \\ \vdots \\ v_n \end{matrix}}  \ 
-
 \\
 \\
-
 \boxed{\begin{matrix} u_1 \\ \vdots \\ u_m \end{matrix}}
-
 \end{pmatrix}$$
 
 Součiny s nulovou maticí ignorujme, a zde máme výsledek:
@@ -409,7 +396,7 @@ Tohle přesně říká kus prezentace:
 		- $\tilde D$ regulární = odvozena z $D$, která na hl. diag. z předpokladu kladná vl. č., tj. $\text{rank } \tilde D = n$
 		- $R$ regulární protože je unitární = podle def. $R^H R = I$ $\implies$ existuje inverzní matice = $R^{-1}$ , taky jde říct, že všechny její sloupce LN, protože jsou na sebe kolmé (opět vztah $R^H R = I$ => že jo pro $i \neq j$: $\mathbf r_i^H \mathbf r_j = 0$ )
 
-3. Důkaz existuje regulární matice $U taková, že $A = U^H U$ $\implies$ matice $A$ je pozitivně definitní
+3. Důkaz existuje regulární matice $U$ taková, že $A = U^H U$ $\implies$ matice $A$ je pozitivně definitní
 
 ![alt text](image-370.png)
 - $U \mathbf v \neq 0$ už jsem v tomto dokumentu vysvětloval
@@ -502,11 +489,9 @@ To $\overline{u_{ki}}$ zde představuje $i$-tý sloupec $U^H$, který ale "vyrob
 Podobně si odvoďme např. $u_{34}$
 
 $$a_{34} = 
-
 \begin{pmatrix}
 \overline{u_{13}} & \overline{u_{23}} & \overline{u_{33}} & \dots & 0 \\
 \end{pmatrix}
-
 \begin{pmatrix}
 u_{14} \\
 u_{24} \\
@@ -625,6 +610,7 @@ a_{n1} & a_{n2} & a_{n3} & \dots & a_{nn}
 	- $\mathbf 0$ na tomto obrázku značí nulové podmatice
 
 	> - algoritmus selhal při výpočtu $i$-tého prvku na diagonále $U$, tzn. nepodařilo se nám získat kladnou odmocninu
+	>
 	>
 	> $$u_{ii} = \sqrt{a_{ii} - \underbrace{\sum_{k=1}^{i-1} \overline{u_{ki} } u_{ki}}_{\normalsize{\mathbf c^H \mathbf c}}}$$
 

@@ -46,6 +46,7 @@
 ![alt text](image-265.png)
 
 ![alt text](image-266.png)
+
 $$\left\langle \sum_{i=1}^k a_i \mathbf u_i  \middle| \sum_{i=1}^l b_j \mathbf v_j  \right\rangle$$
 
 $$\left\langle  a_1 \mathbf u_1 + \dots + a_k \mathbf u_k  \middle| \sum_{i=1}^l b_j \mathbf v_j  \right\rangle$$
@@ -90,17 +91,21 @@ absolutní hodnota komplexního čísla je $\sqrt{a^2+b^2}$
 > Poté také odvodíme některá známá fakta, jako např. trojúhelníkovou nerovnost nebo Cauchyho-Schwarzovu nerovnost.
 
 ![alt text](image-268.png)
+
 $$||\mathbf u|| = \sqrt{\langle \mathbf u | \mathbf u \rangle} = \sqrt{\sum_{i=1}^n u_i \overline{u_i}} = \sqrt{|u_1|^2 + \dots +|u_n|^2}$$
+
 - btw. v podstatě jako abs. hodnota komplexního čísla, ale pro vektory (že jo komplexní čísla bychom samy o sobě mohli vnímat jako vektory o $2$ složkách)
 
 ![alt text](image-269.png)
+
 $$||t\mathbf u|| := \sqrt{\langle t \mathbf u | t \mathbf u \rangle} = \sqrt{t \overline{t} \langle \mathbf u | \mathbf u \rangle} = \sqrt{|t|^2\langle \mathbf u | \mathbf u \rangle} = \sqrt{|t|^2} \sqrt{\langle \mathbf u | \mathbf u \rangle} = |t| \cdot ||\mathbf u||$$
 
 #### Geometrická interpretace normy
 ![alt text](image-270.png)
 
 $$-2 \| \mathbf{u} \| \cdot \| \mathbf{v} \| \cos \varphi =
-- \langle \mathbf u | \mathbf v \rangle - \langle \mathbf v | \mathbf u \rangle$$
+    - \langle \mathbf u | \mathbf v \rangle - \langle \mathbf v | \mathbf u \rangle$$
+
 Jsme na $\reals^n$, komplexně sdružené číslo k realnému číslu je realné číslo, tj. máme komutativitu:
 $- \langle \mathbf u | \mathbf v \rangle - \langle \mathbf v | \mathbf u \rangle = -2 \langle \mathbf u | \mathbf v \rangle$
 ### Cauchyho-Schwarzova nerovnost
@@ -126,7 +131,9 @@ $\sqrt{\langle \mathbf u | \mathbf u \rangle \langle \mathbf v | \mathbf v \rang
 
 ![alt text](image-274.png)
 Btw **Definice: kvadratický průměr**
+
 $$=\sqrt {{1 \over n} \sum_{i=1}^{n} u_i^2} = \sqrt {{u_1^2 + u_2^2 + \cdots + u_n^2} \over n}$$
+
 = odmocnina z aritmetického průměru druhých mocnin složek toho vektoru
 
 Tím jak ten vektor je realný, tak v tom vzorci nemusí na složky $u_i$ nemusí být absolutní hodnota.
@@ -134,7 +141,9 @@ Tím jak ten vektor je realný, tak v tom vzorci nemusí na složky $u_i$ nemus�
 - také $\le$ ostatně funguje jenom pro realná čísla (která mají lineární uspořádání)
 
 Obecná verze vzorce (pro komplexní vektor) by btw afaik vypadala takto:
+
 $$\left| \sum_{i=1}^{n} u_{i} \right| \leq \sqrt{\sum_{i=1}^{n} |u_{i}|^{2}} \cdot \sqrt{n}$$
+
 (a dokázalo by se to stejně)
 (
 $\langle \boldsymbol{u} \mid \boldsymbol{u} \rangle = \sum u_i \overline{u_i} = \sum |u_i|^2$
@@ -145,6 +154,7 @@ $\langle \boldsymbol{u} \mid \boldsymbol{u} \rangle = \sum u_i \overline{u_i} = 
 - $|| \mathbf v || = \sqrt{\displaystyle\sum_{n=1}^n 1 \cdot 1} = \sqrt n$
 
 Takže máme:
+
 $$\sum_{i=1}^n u_i \le \sqrt{\sum_{i=1}^n u_i^2} \cdot \sqrt n$$
 
 což algebraickými úpravami dostaneme do tvaru v znění věty (vydělíme obě strany $n$)
@@ -169,6 +179,7 @@ $v_i = 1$, tak
 $\overline{1} = 1$.
 
 $$\langle \boldsymbol{u} \mid \boldsymbol{v}\rangle = u_1 \cdot 1 + u_2 \cdot 1 + \dots + u_n \cdot 1 = \sum_{i=1}^n u_i$$
+
 Když na to aplikujeme tu absolutní hodnotu z, máme levou stranu:
 
 $$\left| \sum_{i=1}^n u_i \right| = |\langle \boldsymbol{u} \mid \boldsymbol{v} \rangle |$$
@@ -204,6 +215,7 @@ A zbytek dokončíme stejně, akorát na tu abs. hodnotu u $u_i$ pod odmocninou.
 ### Ortonormální báze
 ![alt text](image-279.png)
 ![alt text](image-280.png)
+
 $$A = \begin{pmatrix}
 | & | & & | \\
 \mathbf e_1  & \mathbf e_2  & \dots & \mathbf e_n \\
@@ -526,9 +538,13 @@ Jinými slovy:
 		Důvody (LA1):
 
 		$$\dim(R_A) = \dim(S_A) = \operatorname{rank}(A) = \operatorname{rank}(A^T)$$
+
 		---
+
 		$$A \sim\sim A' \implies R_A = R_{A'} \implies \dim(R_A) = \dim(R_{A'})$$
+
 		---
+
 		$$\operatorname{rank}(A) = \operatorname{rank}(A')$$
 
 		- elementární úpravy nemění dimenzi řádkového prostoru.	
@@ -609,8 +625,8 @@ Jako důsledek těchto úvah o transpozici:
 | **Báze** | Řádky matice $A$ | Sloupce matice $A$ |
 | **Unitární matice** | $Q$ má **řádky** jako ON bázi | $Q$ má **sloupce** jako ON bázi |
 | **Trojúhelníková matice** | $L$ je **dolní** trojúhelníková (*Lower*) | $R$ je **horní** trojúhelníková (*Right/Upper*) |
-| **Geometrický význam** | $i$-tý řádek $Q$ je kombinací prvních $i$ **řádků** $A$, viz ten Gram-Schmidt: $$\mathbf d_i = \frac{1}{\|\|\mathbf c_i\|\|} \left( \mathbf b_i - \sum_{j=1}^{i-1} \langle \mathbf b_i \mid \mathbf d_j \rangle \mathbf d_j \right)$$ | $i$-tý sloupec $Q$ je kombinací prvních $i$ **sloupců** $A$ |
-| |$i$-tý řádek $A$ je kombinací prvních $i$ **řádků** $Q$ $$\mathbf b_i = \sum_{j=1}^{i-1} \langle \mathbf b_i \mid \mathbf d_j \rangle \mathbf d_j + \|\|\mathbf c_i\|\| \mathbf d_i$$  | $i$-tý sloupec $A$ je kombinací prvních $i$ **sloupců** $Q$ |
+| **Geometrický význam** | $i$-tý řádek $Q$ je kombinací prvních $i$ **řádků** $A$, viz ten Gram-Schmidt: $$\displaystyle \mathbf d_i = \frac{1}{\vert \vert \mathbf c_i\vert \vert } \left( \mathbf b_i - \sum_{j=1}^{i-1} \langle \mathbf b_i \mid \mathbf d_j \rangle \mathbf d_j \right)$$ | $i$-tý sloupec $Q$ je kombinací prvních $i$ **sloupců** $A$ |
+| |$i$-tý řádek $A$ je kombinací prvních $i$ **řádků** $Q$ $$\displaystyle \mathbf b_i = \sum_{j=1}^{i-1} \langle \mathbf b_i \mid \mathbf d_j \rangle \mathbf d_j + \vert \vert \mathbf c_i\vert \vert  \mathbf d_i$$  | $i$-tý sloupec $A$ je kombinací prvních $i$ **sloupců** $Q$ |
 ________
 
 Tohle: 
@@ -768,7 +784,9 @@ Zatím jsme si neukázali, že v $V^\perp$ nemohou být žádné další vektory
 že jo $[\mathbf w]_H = (a_1, \dots, a_n)^T$,
 kde ty koeficienty dostaneme z $\mathbf w = a_1 \mathbf h_1 + \dots + a_n \mathbf h_n$,
 a protože je $H$ ortonormální, tak dokonce: 
+
 $$\mathbf w = \langle \mathbf w \mid \mathbf h_1 \rangle \mathbf h_1 + \dots + \langle \mathbf w \mid \mathbf h_n \rangle \mathbf h_n$$
+
 - toto je $\mathbf w$ vyjádřený pomocí lineární kombinace vektorů báze $H$ prostoru $U$, ve kterém všechny naše podprostory jsou
 - dál v důkazu budeme pro $\mathbf w$ používat tuto lineární kombinaci
 
@@ -812,6 +830,7 @@ Na tohle, aby to bylo zcela zřejmé, provedeme kus důkazu, který jsme už pro
 	$(\text{span }C)^\perp := \set{\mathbf u \in U | \forall \mathbf v \in \text{span }C: \mathbf u \perp \mathbf v}$
 
 	a protože $\text{span}(B) \subseteq U$, tak:
+
 	$$\text{span } B \subseteq (\text{span } C)^\perp$$
 
 	substitujeme

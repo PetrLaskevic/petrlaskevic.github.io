@@ -83,6 +83,7 @@ Hledáme čísla
 $a_1, a_2$ taková, aby platilo:
 
 $$\mathbf{e}_1 = a_1 \mathbf{b}_1 + a_2 \mathbf{b}_2$$
+
 Dosadíme konkrétní čísla:
 
 $$\begin{pmatrix} 1 \\ 0 \end{pmatrix} = a_1 \begin{pmatrix} 2 \\ 0 \end{pmatrix} + a_2 \begin{pmatrix} 0 \\ 2 \end{pmatrix}$$
@@ -94,8 +95,7 @@ $$[\mathbf{e}_1]_B =
 a_1 \\
 a_2
 \end{pmatrix}
-= 
-
+    = 
 \begin{pmatrix}
 \frac 1 2 \\
 0
@@ -105,6 +105,7 @@ $$
 Získali jsme tedy z vektoru vyjádřeného k standardní bázi jeho vyjádření vzhledem k bázi $B$
 
 **Proto dává smysl tento vzorec btw:**
+
 $$[f]_{E,B} = \begin{pmatrix}
 \vert				& \vert					\\
 [f(\mathbf{e}_1)]_B	& [f(\mathbf{e}_2)]_B	\\
@@ -122,6 +123,7 @@ S maticí přechodu by to vypadalo takto:
 $[f]_{E, B} = [id]_{E, B} \cdot [f]_{E,E}$
 
 kde 
+
 $$[f]_{E,E} = 
 \begin{pmatrix}
 \vert			& \vert				\\
@@ -131,9 +133,9 @@ f(\mathbf{e}_1)	& f(\mathbf{e}_2)	\\
 $$
 
 a 
+
 $$ 
 [id]_{E, B} = 
-
 \begin{pmatrix}
 \vert				& \vert				\\
 [\mathbf{e}_1]_B	& [\mathbf{e}_2]_B	\\
@@ -159,7 +161,7 @@ $[\mathbf w]_B = [id]_{E,B} \cdot [\mathbf w]_E$
 
 **Proč 2. způsob počítá to samé co první**
 
-Z https://kam.mff.cuni.cz/~fiala/LA1/622-matice.pdf:
+Z <https://kam.mff.cuni.cz/~fiala/LA1/622-matice.pdf>:
 
 (
 ![alt text](image-121.png)
@@ -258,6 +260,7 @@ POZOR!!! Neplatí ale, že bychom mohli matici $A$ převést na diagonální mat
 	- pak jsem pochopil, že násobit budeme vektorem $\mathbf v := \mathbf e_i$, který má na jenom na $i$-tém místě $1$, a jinde $0$.
 		- tím se z matice $D$ vybere $i$-tý sloupec, s koeficientem $d_{i,i}$
 		- a na pravé straně, tak jen $i$-tá složka bude násobena $\lambda$
+
 $$
 \begin{pmatrix}
 0 \\
@@ -268,7 +271,7 @@ d_{i,i} \\
 \vdots \\
 0 \\
 \end{pmatrix}
-= 
+    = 
 \begin{pmatrix}
 0 \\
 \vdots \\
@@ -331,6 +334,7 @@ Pak platí:
 $$\forall k \in \mathbb{N}, \forall \lambda_1, \dots, \lambda_k \in \mathbb{T}, \forall \mathbf{v}_1, \dots, \mathbf{v}_k \in V \setminus \{ \mathbf{0} \}:$$
 
 $$\left( \left( \bigwedge_{i \neq j} \lambda_i \neq \lambda_j \right) \wedge \left( \bigwedge_{i=1}^k f(\mathbf{v}_i) = \lambda_i \mathbf{v}_i \right) \right) \implies \text{LN}(\mathbf{v}_1, \dots, \mathbf{v}_k)$$
+
 Kde 
 $\text{LN}(\mathbf{v}_1, \dots, \mathbf{v}_k)$ je zkratka pro lineární nezávislost, kterou můžeme dále rozepsat jako:
 
@@ -339,6 +343,7 @@ $$\forall a_1, \dots, a_k \in \mathbb{T}: \left( \sum_{i=1}^k a_i \mathbf{v}_i =
 Aka pro důkaz, který bude sporem, tuto implikaci znegujeme, dostaneme:
 
 $$\left( \left( \bigwedge_{i \neq j} \lambda_i \neq \lambda_j \right) \wedge \left( \bigwedge_{i=1}^k f(\mathbf{v}_i) = \lambda_i \mathbf{v}_i \right) \right) \land \neg \text{LN}(\mathbf{v}_1, \dots, \mathbf{v}_k)$$
+
 => což že jo dává smysl = "kdyby to do cíle nevedlo, tak by to nebylo slučitelné s předpoklady", když tento výrok tedy neplatí, tak platí původní
 
 tj. u $P \implies Q$ 
@@ -590,14 +595,15 @@ Označme $(x^n + b_{n-1} x^{n-1} + \dots + b_1 x + b_0)(-1)^n$ jako $P_n(x)$
 ### Koeficienty charakteristického polynomu (pozorování o hodnotách tří koeficientů charakteristického polynomu matice)
 ![alt text](image-152.png)
 Zase, $0^0$ je v lineární algebře $1$:
+
 $$\begin{align*}
 p_A(x) &= \sum_{i=0}^n b_i x^i = \det(A - x I_n) \\
-
 &= \sum_{i=0}^n b_i 0^i = \det(A - 0 I_n) \\
 &= b_0 \underbrace{0^0}_{1} + \underbrace{\sum_{i=1}^n b_i 0^i}_{\forall i \ge 1: 0^i = 0} = \det(A) \\
 &= b_0 = \det A
 \end{align*}
 $$
+
 Dává to smysl, protože intuitivně bychom čekali, že $b_0 x^0$ z té sumy bude to samé jako $b_0$. Když do polynomu dáme $0$, tak všechny členy s $x$ se vynulují, a zůstane absolutní člen.
 
 ![alt text](image-153.png)
@@ -609,6 +615,7 @@ Dává to smysl, protože intuitivně bychom čekali, že $b_0 x^0$ z té sumy b
 - tady zmíněno mimochodem, ale:
 
 #### Determinant je roven součinu vlastních čísel umocněných  na jejich příslušné algebraické násobnosti
+
 $$\det A = \prod_{i=1}^k \lambda_i^{r_i}$$
 
 (tady, **má-li char. polynom rozklad na lin. členy** (což někdy obecně polynom němá, viz polynom $x^2 + 1$, idk jak to má char. polynom), ale v cvičení Maxové:
@@ -649,6 +656,7 @@ Pro matici $A$ jsou řádkové Geršgorinovy kruhy:
 $$D_i=\{z\in\mathbb C:\ |z-a_{ii}|\le R_i\}, \qquad R_i=\sum_{j\ne i}|a_{ij}|$$
 
 Věta pouze zaručuje
+
 $$\sigma(A)\subseteq \bigcup_{i=1}^n D_i$$
 
 kde $\sigma(A)$ je množina vlastních čísel.

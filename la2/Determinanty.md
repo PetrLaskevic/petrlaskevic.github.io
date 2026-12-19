@@ -242,9 +242,10 @@ Nechť se $k$-tý řádek shoduje s $l$-tým. Pak můžeme zavést bijekci, a to
 Tj. Pro $p \in S_n$ a $q = p \circ (k, l)$ platí:
 
 oba ty součiny se pro permutace $p$ a $q$ shodují
+
 $$\prod_ {i=1}^n a_{i, p(i)} = \prod_ {i=1}^n a_{i, q(i)}$$
 
-permutace $p$ a$q$ mají ovšem opačná znaménka, a proto lze členy, které jsou v definici determinantu, spárovat navzájem do dovjic ak, že se odečtou. = protože $p \leftrightarrow q$ je bijekce mezi permutacemi s opačným znaménky, lze sčítance v $\det A$ spárovat tak, že se navzájem odečtou.
+permutace $p$ a $q$ mají ovšem opačná znaménka, a proto lze členy, které jsou v definici determinantu, spárovat navzájem do dovjic ak, že se odečtou. = protože $p \leftrightarrow q$ je bijekce mezi permutacemi s opačným znaménky, lze sčítance v $\det A$ spárovat tak, že se navzájem odečtou.
 
 #### Outro:
 Seznámili jsme se s determinanty, a s jejich základními vlastnostmi. Zatím ještě neumíme determinanty snadno spočítat, protože mají tolik sčítanců, kolik je permutací, a počet permutací roste exponenciálně s řádem matice.
@@ -308,11 +309,17 @@ jinými slovy kromě $i$-tého řádku, které mají matice $B$ a $C$ jiný, tak
 2. substitujeme (viz definiční výraz matice $A$):
 ![alt text](image-28.png)
 3. mezikrok, roznásobíme, substitujeme + distributivita sumy, na 2 členy, jeden s béčky, jeden s céčky
+
 $$\sum_{p \in S_n} b_{i, p(i)} \ \text{sgn}(p) \prod_{k \in \set{1, \dots, n} \setminus \set{i}} a_{k, p(k)} \\  + \ c_{i, p(i)} \ \text{sgn}(p) \prod_{k \in \set{1, \dots, n} \setminus \set{i}} a_{k, p(k)}$$
+
 distributivita sumy ($\sum (X + Y) = \sum X + \sum Y$):
+
 $$\sum_{p \in S_n} b_{i, p(i)} \ \text{sgn}(p) \prod_{k \in \set{1, \dots, n} \setminus \set{i}} a_{k, p(k)}\\ + \sum_{p \in S_n} c_{i, p(i)} \ \text{sgn}(p) \prod_{k \in \set{1, \dots, n} \setminus \set{i}} a_{k, p(k)}$$
+
 a pak substitujeme:
+
 $$\sum_{p \in S_n} b_{i, p(i)} \ \text{sgn}(p) \prod_{k \in \set{1, \dots, n} \setminus \set{i}} b_{k, p(k)}\\ + \sum_{p \in S_n} c_{i, p(i)} \ \text{sgn}(p) \prod_{k \in \set{1, \dots, n} \setminus \set{i}} c_{k, p(k)}$$
+
 přesně toto je zde vyjádřeno v jednom kroku:
 ![alt text](image-29.png)
 4. dáme členy mimo produkty zpátky do nich:
@@ -340,7 +347,9 @@ př. tato matice přičte k 2. řádku 3. řádek $$E = \begin{pmatrix}
  0 & 0 & 1
 \end{pmatrix}$$
 (
+
 $$E \cdot B = EB$$
+
 $$
 \begin{pmatrix}
  1 & 0 & 0  \\
@@ -356,6 +365,7 @@ $$
  4+7 & 5+8 & 6+9 \\
  7 & 8 & 9
 \end{pmatrix}$$
+
 )
 
 Pak tedy $$\det EB = \det E \cdot \det B = 1 \cdot \det B$$ platí, protože $EB$ je matice, která vznikla přičtením 1 násobku $i$-tého řádku k $j$-tému, a už jsme si ukázali, že tahle úprava determinant nemění.
@@ -407,7 +417,9 @@ $$\begin{vmatrix}
 
 **TLDR: toho důkazu:** Každá matice se dá rozložit na součin elementárních matic, takže násobení matic není vlastně nic jiného, než že na $B$ aplikuješ postupně kroky, kterými bys dostal matici $A$ z jednotkové matice (akorát teda v obráceném pořadí, ale to je jedno). Takže když ukážeš, že elementární úprava (=násobení elementární maticí) splňuje to pravidlo o součinu determinantů, tak jsi už vyhrál = zbývá to jenom formálně umlátit
 ![alt text](image-40.png)
+
 $$\det(A^{-1})= \frac{1}{\det(A)}$$
+
 ![alt text](image-41.png)
 protože jsme si právě dokázali, že pro jakékoli obecné matice $A, B$ platí $\det(AB) = \det(A) \det(B)$
 ![alt text](image-42.png)
@@ -468,9 +480,11 @@ protože jsme si právě dokázali, že pro jakékoli obecné matice $A, B$ plat
 			Akorát, že tady na to nešel přes $\operatorname{＃} \text{inverzí } p$, ale přes délku cyklu té permutace (tahle permutace má 1 cyklus, je to že jo ten "pointer chase")	![](počet%20inverzí.png)
 
 			> Permutace s **kladným znaménkem jsou sudé**:
+
 			$$+1 = (-1)^{\operatorname{＃ inverzí}} = (-1)^{i-1} \implies i -1 \text{ je sudé} \implies i \text{ je liché} \implies \text{ délka cyklu $i$ je lichá, tj. lichý cyklus}$$
 
 			> Permutace s **záporným znaménkem jsou liché**
+
 			$$-1 = (-1)^{\operatorname{\# inverzí}} = (-1)^{i-1} \implies i -1 \text{ je liché} \implies i \text{ je sudé} \implies \text{ délka cyklu $i$ je sudá, tj. sudý cyklus} $$
 
 			**<u>Takže jsem odvodil to, podle čeho to napsal on:</u>**
@@ -526,6 +540,7 @@ $\begin{vmatrix}- & \mathbf{e}_1^T & - \\
 ![](Ukázka_Laplaceova_rozvoje.png)
 
 Rozvoj podle $i$-tého řádku:
+
 $$\det A = \sum_{j=1}^n a_{ij} \cdot (-1)^{i+j} \cdot \det A^{ij}$$
 
 Zde $i=1$, takže
@@ -536,9 +551,9 @@ $$
 4 & 5 & 6 \\
 7 & 8 & 9 
 \end{vmatrix}
-
 = a_{1,1} \cdot (-1)^{1+1} \cdot \det A^{1,1} + a_{1,2} \cdot (-1)^{1+2} \cdot \det A^{1,2} + a_{1,3} \cdot (-1)^{1+3} \cdot \det A^{1,3}
 $$
+
 (REF2) Když to takhle hezky rozepíšeme, tak na tom je vidět výhoda,  proč to někdy používáme.
 Pokud je v tom řádku, podle kterého děláme rozvoj, hodně nul, tak spoustu členů nemusíme vůběc počítat, do výsledku ničím nepřispějí.
 
@@ -552,7 +567,9 @@ https://kam.mff.cuni.cz/~fiala/LA2/131-adjungovana.pdf
 > V minulé lekci jsme si zavedli Laplaceův rozvoj determinantu podle $i$-tého řádku, který je dán vzorcem:
 
 > Pro $A \in T^{n \times n}$ a každý řádkový index $i \in \set{1, \dots, n}$ platí:
+
 $$\det(A) = \sum_{j=1}^n a_{ij} (-1)^{i+j} \det(A^{ij})$$
+
 kde $A^{ij}$ je podmatice získaná z $A$ odstraněním $i$-tého řádku a $j$-tého sloupce.
 
 ![alt text](image-51.png)
@@ -615,27 +632,22 @@ Celkově tedy:
 
 ![alt text](image-61.png)
 ![alt text](image-62.png)
-$$
 
+$$
 A \cdot \operatorname{adj} A =
 \begin{pmatrix}
-
 \det A & 0 & \dots & 0 \\
 0 & \ddots &\ddots  & \vdots   \\
 \vdots & \ddots & \ddots &0 \\
 0 & \dots & 0 & \det A
-
 \end{pmatrix}
-
-= 
+    = 
 \det(A)
 \begin{pmatrix}
-
 1 & 0 & \dots & 0 \\
 0 & \ddots &\ddots  & \vdots   \\
 \vdots & \ddots & \ddots &0 \\
 0 & \dots & 0 & 1
-
 \end{pmatrix}
 = \det(A) \cdot I
 $$
@@ -670,14 +682,12 @@ $i$-tá složka řešení je dána: $x_i = \frac 1 {\det A} \cdot \det(A_{i \to 
 (pak bylo třeba rozložit to na těch víc determinantů, pomocí linearity:
 
 $$
-
 \left| \begin{array}{cc|c|cc}
 a_{11} & \dots & \color{green}{\sum_{j=1}^{n} x_j a_{1j}} & \dots & a_{1n} \\
 \vdots &       & \color{green}{\vdots}                    &       & \vdots \\
 a_{n1} & \dots & \color{green}{\sum_{j=1}^{n} x_j a_{nj}} & \dots & a_{nn}
 \end{array} \right|
-
-=
+    =
 \left| \begin{array}{cc|c|cc}
 a_{11} & \dots & \color{green}{x_1 a_{11}+ \dots +x_n a_{1n}} & \dots & a_{1n} \\
 \vdots &       & \color{green}{\vdots}                        &       & \vdots \\
@@ -685,14 +695,13 @@ a_{n1} & \dots & \color{green}{x_1 a_{n1}+ \dots +x_n a_{nn}} & \dots & a_{nn}
 \end{array} \right| $$
 
 $$
-=
+    =
 \underbrace{\left| \begin{array}{cc|c|cc}
 a_{11} & \dots & \color{green}{x_1 a_{11}} & \dots & a_{1n} \\
 \vdots &       & \color{green}{\vdots}     &       & \vdots \\
 a_{n1} & \dots & \color{green}{x_1 a_{n1}} & \dots & a_{nn}
 \end{array} \right|
-+ \dots +
-
+    + \dots +
 \left| \begin{array}{cc|c|cc}
 a_{11} & \dots & \color{green}{x_n a_{1n}} & \dots & a_{1n} \\
 \vdots &       & \color{green}{\vdots}     &       & \vdots \\
@@ -702,14 +711,13 @@ a_{n1} & \dots & \color{green}{x_n a_{nn}} & \dots & a_{nn}
 $$
 
 $$
-=
+    =
 \underbrace{x_1 \left| \begin{array}{cc|c|cc}
 a_{11} & \dots & \color{green}{a_{11}} & \dots & a_{1n} \\
 \vdots &       & \color{green}{\vdots} &       & \vdots \\
 a_{n1} & \dots & \color{green}{a_{n1}} & \dots & a_{nn}
 \end{array} \right|
-+ \dots +
-
+    + \dots +
 x_n \left| \begin{array}{cc|c|cc}
 a_{11} & \dots & \color{green}{a_{1n}} & \dots & a_{1n} \\
 \vdots &       & \color{green}{\vdots} &       & \vdots \\
@@ -717,14 +725,17 @@ a_{n1} & \dots & \color{green}{a_{nn}} & \dots & a_{nn}
 \end{array} \right|
 }_n
 $$
+
 (Katex neumí obdelník kolem toho sloupce, tak jsem ten $i$-tý sloupec zvýraznil pomocí svislých čar)
 
 A teda v $1$ členu se stane 
+
 $$x_i \left| \begin{array}{cc|c|cc}
 a_{11} & \dots & \color{green}{a_{1i}} & \dots & a_{1n} \\
 \vdots &       & \color{green}{\vdots} &       & \vdots \\
 a_{n1} & \dots & \color{green}{a_{ni}} & \dots & a_{nn}
 \end{array} \right| = x_i \det(A_{i \to \mathbf{a_i}})= x_i \det(A)$$
+
 )
 
 TODO: možná přidat důkaz, že díky linearitě vůči součtu můžeme indeed takhle splitovat 1 sloupec podle víc řádků současně?
@@ -826,7 +837,9 @@ $\det \begin{pmatrix}{u} +{v} &{a} \\{w} +{x} &{b} \end{pmatrix} = \det \begin{p
 - Dá se definovat i takto:
 
 	Laplaceova matice $L$ o rozměrech $n \times n$ je definována jako rozdíl:
+
 	$$L = D - A$$
+
 	Kde:
 
 	$D$ je matice stupňů (diagonální matice, kde na diagonále $D_{ii}$ je počet sousedů vrcholu $i$, tedy jeho stupeň $\deg(v_i)$).
