@@ -139,7 +139,6 @@ const editLink = file => ({ URL: `${SOURCE_URL}/${encodeURI(file)}`, Text: 'Zdro
 const { title: readmeTitle, body: readmeBody } = takeTitle(readme);
 fs.writeFileSync(path.join(OUT, '_index.html'), frontMatter({
   title: readmeTitle ?? 'Poznámky k LA2',
-  description: 'Poznámky k přednášce Lineární algebra 2 (prof. Fiala, MFF UK)',
   lastmod: lastCommitDate('README.md'),
   math: true,
   editPost: editLink('README.md'),

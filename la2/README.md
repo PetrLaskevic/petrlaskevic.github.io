@@ -1,4 +1,5 @@
 # Poznámky k LA2
+Moje poznámky k přednášce Lineární algebra 2 (prof. Fiala, MFF UK), LS 2025/26
 
 Struktura kopíruje pořadí videí na [stránkách](https://kam.mff.cuni.cz/~fiala/LA2/) prof. Fialy:
 <details>
@@ -67,12 +68,9 @@ důkaz věty od pozice 8:30 je doplňující téma
 </li></ol>
 </details>
 
-[Souhrn (credits to kadlcak)](Souhrn.md)
+[Souhrn vět ke zkoušce (credits to kadlcak)](Souhrn.md)
 
-## Moje poznámky
-
-Pro optimální vykreslení otevřít Preview ve VS Code.
-(Zobrazení `.md` na Githubu je částečně nekompatibilní)
+## Formátování
 
 > Takto značím citaci
 - bullet point se obvykle vztahuje k obsahu nad ním (př obrázku)
@@ -84,7 +82,10 @@ Tohle jde rozbalit kliknutím (detaily nečeho)
 Zde by byl další text
 </details>
 
-________
+Pro optimální vykreslení vzorců číst na webu, nebo otevřít Preview ve VS Code.
+(Zobrazení `.md` na Githubu nepodporuje všechny funkce KaTeX, které používám)
+
+## Obsah
 
 1. [Determinanty](Determinanty.md)
 2. [Polynomy](Polynomy.md)
