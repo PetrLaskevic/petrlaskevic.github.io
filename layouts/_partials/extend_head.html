@@ -9,7 +9,20 @@
 <style>
   /* long formulas scroll sideways instead of overflowing the page */
   .katex-block, .katex-display { overflow-x: auto; overflow-y: hidden; padding: .25em 0; }
-  .post-content details { margin: 1em 0; }
+  /* framed like the TOC box, so it is clear where the expanded content ends */
+  .post-content details:not(.toc) {
+    margin: 1em 0;
+    padding: 0 1rem;
+    /* --border alone is nearly invisible (esp. in light mode), so derive from text color */
+    border: 1px solid color-mix(in srgb, var(--secondary) 45%, transparent);
+    border-radius: var(--radius);
+  }
+  .post-content details:not(.toc) > summary { padding: .4rem 0; }
+  .post-content details[open]:not(.toc) { padding-bottom: .6rem; }
+  .post-content details[open]:not(.toc) > summary {
+    margin-bottom: .6rem;
+    border-bottom: 1px solid var(--border);
+  }
   .post-content summary { cursor: pointer; }
   .post-content summary > p:first-child { display: inline; } /* keep text next to the arrow */
   .post-content img { margin: .5em 0; }
