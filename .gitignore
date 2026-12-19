@@ -2,10 +2,10 @@
 public/
 resources/_gen/
 .hugo_build.lock
-# Generated from the LA2-poznamky repo by scripts/sync-notes.mjs
+# Generated from la2/ by scripts/sync-notes.mjs
 content/la2/
-# Checkout of the notes repo (cloned by CI, or by you for local preview)
-LA2-poznamky/
+# Old local link to the former separate notes repo
+LA2-poznamky
 # KaTeX css/fonts copied by scripts/sync-notes.mjs
 static/katex/
 node_modules/

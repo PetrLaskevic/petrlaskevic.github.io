@@ -1,4 +1,4 @@
-// Turns a checkout of github.com/PetrLaskevic/LA2-poznamky into pages under content/la2/.
+// Turns the Markdown notes in la2/ into pages under content/la2/.
 //
 // The notes were written against VS Code's Markdown preview, so they are rendered
 // here with the very same engine: markdown-it + @vscode/markdown-it-katex, with the
@@ -6,7 +6,7 @@
 // wraps it in the theme, so the math looks exactly like in the VS Code preview —
 // none of the GitHub/Goldmark differences ($$ blocks with blank lines, `|`, `_`, `\\`).
 //
-//   node scripts/sync-notes.mjs [path-to-notes-checkout]   (default: ./LA2-poznamky)
+//   node scripts/sync-notes.mjs [path-to-notes]   (default: ./la2)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -15,13 +15,13 @@ import MarkdownIt from 'markdown-it';
 import mdKatexModule from '@vscode/markdown-it-katex';
 const mdKatex = mdKatexModule.default ?? mdKatexModule; // CommonJS package
 
-const SRC = path.resolve(process.argv[2] ?? 'LA2-poznamky');
+const SRC = path.resolve(process.argv[2]?.startsWith('--') ? 'la2' : (process.argv[2] ?? 'la2'));
 const OUT = path.resolve('content/la2');
 const SECTION = '/la2/';
-const REPO_URL = 'https://github.com/PetrLaskevic/LA2-poznamky';
+const SOURCE_URL = 'https://github.com/PetrLaskevic/petrlaskevic.github.io/blob/main/la2';
 
 if (!fs.existsSync(path.join(SRC, 'README.md'))) {
-  console.error(`No notes found at ${SRC}. Clone them first:\n  git clone ${REPO_URL} LA2-poznamky`);
+  console.error(`No notes found at ${SRC} (expected la2/README.md).`);
   process.exit(1);
 }
 
@@ -134,7 +134,7 @@ fs.mkdirSync(OUT, { recursive: true });
 // Order = numbered list in README ("1. [Determinanty](Determinanty.md)")
 const readme = fs.readFileSync(path.join(SRC, 'README.md'), 'utf8');
 const order = [...readme.matchAll(/^\s*\d+\.\s*\[[^\]]*\]\(([^)]+\.md)\)/gm)].map(m => decodeURI(m[1]));
-const editLink = file => ({ URL: `${REPO_URL}/blob/main/${encodeURI(file)}`, Text: 'Zdroj na GitHubu', appendFilePath: false });
+const editLink = file => ({ URL: `${SOURCE_URL}/${encodeURI(file)}`, Text: 'Zdroj na GitHubu', appendFilePath: false });
 
 const { title: readmeTitle, body: readmeBody } = takeTitle(readme);
 fs.writeFileSync(path.join(OUT, '_index.html'), frontMatter({

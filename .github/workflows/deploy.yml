@@ -1,17 +1,12 @@
 # Builds the site and publishes it to GitHub Pages.
 # Repo Settings -> Pages -> Build and deployment -> Source must be "GitHub Actions".
 #
-# Runs on: a push here, a push to LA2-poznamky (that repo sends a "notes-updated"
-# repository_dispatch, see its .github/workflows/notify-site.yml), or manually.
-# The notes are always taken from the tip of LA2-poznamky's main branch, so nothing
-# has to be bumped here when they change.
+# Runs on every push to main (site or notes in la2/), or manually.
 name: Build and deploy
 
 on:
   push:
     branches: [main]
-  repository_dispatch:
-    types: [notes-updated]
   workflow_dispatch:
 
 permissions:
@@ -27,18 +22,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout site (with PaperMod theme)
+      - name: Checkout site and notes (with PaperMod theme)
         uses: actions/checkout@v5
         with:
           submodules: recursive
-
-      - name: Checkout notes (latest main of LA2-poznamky)
-        uses: actions/checkout@v5
-        with:
-          repository: PetrLaskevic/LA2-poznamky
-          ref: main
-          path: LA2-poznamky
-          fetch-depth: 0 # full history, for the "last modified" dates
+          fetch-depth: 0 # full history, for the notes' "last modified" dates
 
       - uses: actions/setup-node@v5
         with:
@@ -48,7 +36,7 @@ jobs:
       - name: Render notes with VS Code's Markdown engine
         run: |
           npm ci
-          node scripts/sync-notes.mjs LA2-poznamky
+          node scripts/sync-notes.mjs la2
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
