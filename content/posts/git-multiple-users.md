@@ -15,20 +15,20 @@ Turns out git can solve this by editing `.gitconfig`:
 
 	Change
 
-	```ini
+	```systemd
 	[user]
 		name = TEXT
 		email = addr@example.com
 	```
 	to
 
-	```ini
+	```systemd
 	[user]
 		useConfigOnly = true
 	```
 2. Add the alias commands:
 
-	```ini
+	```systemd
 	[alias]
 		as-petr = "!git config user.name PetrLaskevic && git config user.email 139137582+PetrLaskevic@users.noreply.github.com"
 		as-anotheraccount  = "!git config user.name somealterego && git config user.email somealterego@example.com"
