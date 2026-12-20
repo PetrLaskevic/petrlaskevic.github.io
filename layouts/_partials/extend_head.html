@@ -32,6 +32,11 @@
   }
   /* top-level entries of the TOC (Obsah) in bold */
   .toc .inner > ul > li > a { font-weight: bold; }
+  /* a formula in a deeply indented entry can be wider than the TOC on phones (KaTeX does
+     not wrap it); scroll the TOC sideways instead of cutting the entry off. The theme's
+     side margin becomes padding, so the list bullets (which sit left of the text) stay
+     inside the scrolling box instead of being clipped. */
+  .toc .inner { overflow-x: auto; overflow-y: hidden; margin: 0; padding: 0 2.4rem .6rem; }
   .post-content summary { cursor: pointer; }
   .post-content summary > p:first-child { display: inline; } /* keep text next to the arrow */
   .post-content img { margin: .5em 0; }
