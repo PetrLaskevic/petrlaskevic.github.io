@@ -1,0 +1,75 @@
+{{- /* Display formulas wider than the text column may stick out of it, centered on the
+       column, as long as they fit in the window (and inside an open <details> frame).
+       Wider ones keep scrolling sideways inside the column (CSS in extend_head.html).
+       Inline formulas wider than their line get the same treatment (class katex-wide). */ -}}
+{{- if or .Params.math (.Store.Get "hasMath") }}
+<script>
+(() => {
+  const EDGE = 16; // px kept free at the window edges
+  const blocks = [...document.querySelectorAll('.katex-block')];
+  const inline = [...document.querySelectorAll('.post-content .katex')]
+    .filter(el => !el.closest('.katex-display, table'));
+  if (!blocks.length && !inline.length) return;
+
+  // content width of the nearest non-inline ancestor (the line the formula sits on)
+  function lineWidth(el) {
+    let p = el.parentElement;
+    while (p && getComputedStyle(p).display.startsWith('inline')) p = p.parentElement;
+    const s = getComputedStyle(p);
+    return p.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+  }
+
+  function fit() {
+    const wide = [...blocks];
+    for (const el of blocks) el.style.marginLeft = el.style.marginRight = '';
+    for (const el of inline) {
+      el.classList.remove('katex-wide');
+      el.style.marginLeft = el.style.marginRight = '';
+    }
+    for (const el of inline.filter(el => el.getBoundingClientRect().width > lineWidth(el) + 1)) {
+      el.classList.add('katex-wide');
+      wide.push(el);
+    }
+
+    const vw = document.documentElement.clientWidth;
+    const changes = [];
+    for (const el of wide) {
+      const need = el.scrollWidth;            // formula width incl. padding
+      const box = el.getBoundingClientRect();
+      if (!box.width || need <= el.clientWidth) continue; // hidden, or already fits
+
+      // allowed horizontal range: the window, or the content box of an enclosing <details>
+      let lo = EDGE, hi = vw - EDGE;
+      const frame = el.closest('details');
+      if (frame) {
+        const r = frame.getBoundingClientRect(), s = getComputedStyle(frame);
+        lo = Math.max(lo, r.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft));
+        hi = Math.min(hi, r.right - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight));
+      }
+      if (need > hi - lo) continue;           // does not fit anyway: keep the scrollbar
+
+      // center on the column, then shift back inside [lo, hi]
+      let left = box.left - (need - box.width) / 2;
+      left = Math.min(Math.max(left, lo), hi - need);
+      const ml = Math.floor(left - box.left);
+      changes.push([el, ml, Math.floor(box.width - need - ml) - 1]);
+    }
+    for (const [el, ml, mr] of changes) {
+      el.style.marginLeft = ml + 'px';
+      el.style.marginRight = mr + 'px';
+    }
+  }
+
+  let queued = false;
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; fit(); });
+  };
+  fit();
+  document.fonts?.ready.then(schedule);       // widths change once KaTeX fonts load
+  addEventListener('resize', schedule);
+  document.addEventListener('toggle', schedule, true); // formulas inside <details>
+})();
+</script>
+{{- end }}

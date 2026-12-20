@@ -7,8 +7,15 @@
 <link rel="stylesheet" href="{{ "la2/math-colors.css" | relURL }}">
 {{- end }}
 <style>
-  /* long formulas scroll sideways instead of overflowing the page */
+  /* long formulas scroll sideways instead of overflowing the page; the outer
+     .katex-block is the only scroller, so its scrollWidth is the formula's width
+     (extend_footer.html widens it past the text column when the formula fits on screen) */
   .katex-block, .katex-display { overflow-x: auto; overflow-y: hidden; padding: .25em 0; }
+  .katex-block > .katex-display { overflow: visible; }
+  /* an inline formula wider than its line (e.g. $\displaystyle ...$) cannot wrap or
+     scroll and would make the whole page scroll sideways (mobile browsers then zoom
+     the page out); extend_footer.html gives it this class so it acts like a $$ block */
+  .katex.katex-wide { display: block; overflow-x: auto; overflow-y: hidden; padding: .25em 0; }
   /* framed like the TOC box, so it is clear where the expanded content ends */
   .post-content details:not(.toc) {
     margin: 1em 0;
