@@ -1,6 +1,10 @@
 # Poznámky k LA2
 Moje poznámky k přednášce Lineární algebra 2 (prof. Fiala, MFF UK), LS 2025/26
 
+Snažil jsem se to psát co nejpodrobněji, abych usnadnil život dalším po mně. Cílem bylo, abych měl takový materiál, jaký bych si sám přál mít, kde jsou všechny kroky všech důkazů podrobně vysvětleny.
+
+Proto pokud byste našli jakoukoli chybu, prosím [nahlašte mi to](https://github.com/PetrLaskevic/petrlaskevic.github.io/issues) (otevřením issue na GitHub). Podívám se na to :)
+
 Struktura kopíruje pořadí videí na [stránkách](https://kam.mff.cuni.cz/~fiala/LA2/) prof. Fialy:
 <details>
 <summary>Zkopírovaný seznam jeho videí</summary>
@@ -68,7 +72,6 @@ důkaz věty od pozice 8:30 je doplňující téma
 </li></ol>
 </details>
 
-[Souhrn vět ke zkoušce (credits to kadlcak)](Souhrn.md)
 
 ## Formátování
 
@@ -86,6 +89,8 @@ Pro optimální vykreslení vzorců číst na webu, nebo otevřít Preview ve VS
 (Zobrazení `.md` na Githubu nepodporuje všechny funkce KaTeX, které používám)
 
 ## Obsah
+
+[Souhrn vět ke zkoušce (credits to kadlcak)](Souhrn.md)
 
 1. [Determinanty](Determinanty.md)
 2. [Polynomy](Polynomy.md)
